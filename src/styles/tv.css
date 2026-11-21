@@ -1232,6 +1232,11 @@ html.tv-mode body {
   color: var(--gun-ink);
   animation: tv-rise-in 900ms var(--ease) both;
 }
+/* on gunmetal a black tyre would sink into the plate: a thin rim of light and a shadow lift it off the metal */
+.tv-champ-wheel,
+.tv-award-wheel {
+  filter: drop-shadow(0 0 calc(var(--u) * .14) rgba(255, 255, 255, .34)) drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .7) rgba(0, 0, 0, .6));
+}
 .tv-champ-wheel { margin-block: calc(var(--u) * -3.2); }
 .tv-champ-t { display: grid; min-width: 0; }
 .tv-champ-k { font: 600 calc(var(--u) * 3)/1.2 var(--f-ui); color: var(--gun-deck); }
