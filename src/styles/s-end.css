@@ -585,8 +585,11 @@ body:has(.actbar:not(.is-inline)) {
   border: 1px dashed var(--line-2);
 }
 
-/* the screen's one alloy surface: the wheel stands as the trophy at its start, the score at its end */
+/* the screen's one prestige plate, in gunmetal: the wheel stands as the trophy at its start, the score at its end.
+   The plate hands its two inks to everything engraved on it. */
 .e-champ.is-in {
+  --alloy-ink: var(--gun-ink);
+  --alloy-deck: var(--gun-deck);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
@@ -597,9 +600,9 @@ body:has(.actbar:not(.is-inline)) {
   column-gap: 14px;
   row-gap: 2px;
   border: 0;
-  background: var(--alloy-face);
-  color: var(--alloy-ink);
-  box-shadow: var(--alloy-edge);
+  background: var(--gun-face);
+  color: var(--gun-ink);
+  box-shadow: var(--gun-edge);
   animation: e-champ-in .3s cubic-bezier(.16, 1, .3, 1) both;
 }
 
@@ -677,7 +680,7 @@ body:has(.actbar:not(.is-inline)) {
   color: var(--alloy-deck);
 }
 
-/* on the champion's light band the caption is dark */
+/* on the champion's plate the caption takes the plate's own second ink */
 .e-you.is-dark {
   color: var(--alloy-deck);
 }
@@ -1018,15 +1021,18 @@ button.e-rank-row:active {
   color: var(--ink-2);
 }
 
-/* the award on brushed alloy: its name, then who won it, then the figure, each under an engraved rule (a dark cut, a lit lip) */
+/* the award on brushed gunmetal: its name, then who won it, then the figure, each under an engraved rule (a dark
+   cut, a lit lip). The plate hands its two inks to everything engraved on it. */
 .e-stage-band {
+  --alloy-ink: var(--gun-ink);
+  --alloy-deck: var(--gun-deck);
   display: flex;
   flex-direction: column;
   min-height: 0;
   border-radius: 14px;
-  background: var(--alloy-face);
-  box-shadow: var(--alloy-edge);
-  color: var(--alloy-ink);
+  background: var(--gun-face);
+  box-shadow: var(--gun-edge);
+  color: var(--gun-ink);
   animation: e-band-in .28s cubic-bezier(.16, 1, .3, 1) both;
 }
 
@@ -1058,14 +1064,14 @@ button.e-rank-row:active {
   align-items: center;
   gap: 16px;
   padding-block: 16px;
-  border-top: 1px solid color-mix(in srgb, var(--alloy-ink) 34%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+  border-top: 1px solid rgba(0, 0, 0, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13);
 }
 
 .e-stage-who .paddle {
   width: 84px;
   height: 84px;
-  border: 3px solid var(--alloy-ink);
+  border: 3px solid var(--plate-ink);
   background: var(--plate);
   color: var(--plate-ink);
   font-family: var(--f-print);
@@ -1108,8 +1114,8 @@ button.e-rank-row:active {
   align-items: flex-start;
   margin: 0;
   padding-block: 12px 18px;
-  border-top: 1px solid color-mix(in srgb, var(--alloy-ink) 34%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+  border-top: 1px solid rgba(0, 0, 0, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13);
 }
 
 .e-stage-fig small {
@@ -1447,9 +1453,9 @@ button.e-rank-row:active {
   min-height: 120px;
   padding: 16px 20px;
   border-radius: 14px;
-  background: var(--alloy-face);
-  box-shadow: var(--alloy-edge);
-  color: var(--alloy-ink);
+  background: var(--gun-face);
+  box-shadow: var(--gun-edge);
+  color: var(--gun-ink);
 }
 
 .e-kit-alloy-name {

@@ -28,24 +28,34 @@ The logo's language (heavy lettering, the tag with its punched hole, the diamond
 - **Direction.** A car's model and its trim sit in ONE `<bdi>` («812 Superfast», «G63 AMG»); in a plain string use `iso()`
   from `lib/util`; a spec line isolates each part. A year after a name is set apart with a middle dot.
 
-## Three colours and one metal (unchanged)
+## Three colours and one metal
 | Role | Tokens | Where |
 |---|---|---|
-| Rubber black | `--rubber-0…5`, `--bg`, `--card`, `--line`, `--line-2` | every surface |
-| Chalk white | `--ink`, `--ink-2`, `--mute`, `--dim` | text, numbers, icons, focus rings |
+| Night rubber | `--rubber-0…5`, `--bg`, `--card`, `--line`, `--line-2` | every surface |
+| Paper white | `--ink` (text), `--plate` (paper things) | text, numbers, icons, focus rings; paper objects and the chosen thumb of a control |
+| Night greys | `--ink-2`, `--mute`, `--dim` | secondary text, in the rubber's own hue |
 | Caliper red | `--brand*` | only: a screen's one primary action, the last seconds of a clock, the stamp, the logo's tag, the leader's red plate |
-| Alloy | `--alloy*` | prestige only: the winner, trophies, special plates, «صارت لك», the player's own row |
-| Paper | `--plate`, `--plate-ink` | paper things, and the chosen thumb of a control |
+| Alloy | `--alloy*` (bright steel), `--gun-*` (gunmetal) | prestige only: the winner, trophies, special plates, «صارت لك», the player's own row |
 | Green | `--ok`, `--ok-700` | money gained and a passed check, as small text or a small mark |
 
-No gold, yellow, amber, brown, blue or purple. Red never decorates: links, counts, step numbers and kick actions are chalk.
-A sentence is never red either: «زاودوا عليك» is chalk, and the amount to pay sits on the red button.
-The logo (`public/brand/*.svg`) is never recoloured, stretched, cropped or boxed.
-
-- **Alloy is brushed metal, not a gradient.** `--alloy-face` is a grain tile (`public/brand/kit/alloy-brush.webp`, drawn by
-  `scripts/brand/alloy/brush.py`) over `--alloy-tone`; a large alloy surface also takes `--alloy-edge`. Text on alloy is
-  `--alloy-ink`, captions `--alloy-deck`. The big screen redefines the grain's size in `tv.css`.
-- **Gain and loss** are one component, `Delta` (`Garage.tsx`): a gain is green with its plus sign, a loss is chalk with a
+- **The black has a hue.** The rubber is black with a breath of violet-blue (`#0f0f17`), never a neutral grey: a neutral
+  grey reads flat beside the red and the paper. Every dark surface and every grey comes from the tokens, so the hue is
+  one decision; `index.html`'s boot page, its `theme-color`, `public/manifest.webmanifest` and the poster's palette in
+  `ShareGarage.tsx` repeat the tokens by hand and change with them.
+- **One white.** Text is the paper's own warm white. Steel is a clear grey, never near-white, so the game has one white
+  (paper and type) and not three.
+- No gold, yellow, amber, brown or purple, and no blue or green as a colour of its own (the night's hue stays inside the
+  black). Red never decorates: links, counts, step numbers and kick actions are white. A sentence is never red either:
+  «زاودوا عليك» is white, and the amount to pay sits on the red button.
+- The logo (`public/brand/*.svg`) is never recoloured, stretched, cropped or boxed.
+- **Alloy is brushed metal, not a gradient,** in two finishes over one grain tile (`public/brand/kit/alloy-brush.webp`,
+  drawn by `scripts/brand/alloy/brush.py`; the big screen redefines the grain's size in `tv.css`):
+  - **Bright steel** for small things (a paddle, a key, the silver button): `--alloy-face`, dark `--alloy-ink`.
+  - **Gunmetal** for the big prestige plates (an award, the champion, on the phone and the big screen): `--gun-face`
+    with `--gun-edge`, and the engraving is the light: `--gun-ink` for names and figures, `--gun-deck` for captions. A
+    plate sets `--alloy-ink` and `--alloy-deck` to those two, so whatever is engraved on it follows. A plate that size
+    in bright steel is a white slab on a night screen.
+- **Gain and loss** are one component, `Delta` (`Garage.tsx`): a gain is green with its plus sign, a loss is white with a
   small red dot before it. No arrows or triangles.
 - **«أنت»** beside the player's own name is a plain caption in `--mute`, not a chip.
 
@@ -64,7 +74,7 @@ The logo (`public/brand/*.svg`) is never recoloured, stretched, cropped or boxed
 - **The paint map** (`DamageMap.tsx`) marks only what is not original: that panel is white paper with its code letter in black,
   the same letter the legend and the list use. Original panels are an outline, an uninspected one is dashed with «؟». The
   legend lists only this car's codes, then «الباقي أصلي». Every panel's tap area is 44px from a 360px phone.
-- **Prestige** is an alloy band with engraved rules: the award's name in Voice, the winner's paper paddle beside his name,
+- **Prestige** is a gunmetal band with engraved rules: the award's name in Voice, the winner's paper paddle beside his name,
   the figure in Print. The champion's band carries the `<Wheel/>` as the trophy. A number counts up in one place only.
   An earned badge is a paper sticker with its date; one not yet earned is a dashed outline with how to earn it.
 
@@ -79,7 +89,7 @@ sale on the same stage clock as the phones (`ui/saleStage.ts`), so nobody reads 
 - No kicker above a heading. No pill or outlined chip unless it is a live status the player needs now.
 - No decorative glow, gradient text, glass blur, coloured side-border, shimmer loop or sparkle.
 - No unicode glyph or emoji standing in for an icon. No unlabelled control.
-- Browser surfaces are themed: selection (chalk on rubber-5), caret, thin dark scrollbars, a 2px chalk focus ring with 2px offset,
+- Browser surfaces are themed: selection (white on rubber-5), caret, thin dark scrollbars, a 2px white focus ring with 2px offset,
   no tap highlight.
 - Contrast 4.5:1 for body, 3:1 for large text. Touch targets 44px. Nothing clips or overflows at 360px.
 - Motion: one authored moment per screen; transform and opacity; `cubic-bezier(.16,1,.3,1)`; 300ms or less; a spring only on the

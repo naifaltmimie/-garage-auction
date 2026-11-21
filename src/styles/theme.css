@@ -33,31 +33,32 @@
   --t-sub: 15px;
   --t-cap: 13px;
 
-  /* rubber */
-  --rubber-0: #0b0c0d;
-  --rubber-1: #111214;
-  --rubber-2: #17181b;
-  --rubber-3: #1d1e22;
-  --rubber-4: #25272c;
-  --rubber-5: #30323a;
+  /* rubber at night: black with a breath of violet-blue in it, never a neutral grey (a neutral grey reads flat
+     beside the red and the paper) */
+  --rubber-0: #09090f;
+  --rubber-1: #0f0f17;
+  --rubber-2: #15151f;
+  --rubber-3: #1c1c28;
+  --rubber-4: #252533;
+  --rubber-5: #303041;
 
   --bg: var(--rubber-1);
   --bg-2: var(--rubber-3);
   --card: var(--rubber-2);
   --card-2: var(--rubber-3);
-  --line: #26282d;
-  --line-2: #34363d;
+  --line: #242431;
+  --line-2: #333343;
 
-  /* sidewall type */
-  --ink: #f2f2f4;
-  --ink-2: #c6c8ce;
-  --mute: #8d9098;
-  --dim: #5d6068;
+  /* sidewall type: the paper's own warm white, so there is one white in the game; the greys lean to the night */
+  --ink: #f5f2ec;
+  --ink-2: #c8c8d2;
+  --mute: #9090a0;
+  --dim: #5f5f6e;
 
   /* night chrome (the names used to hold the dark greens) */
-  --green-950: #0a0b0c;
-  --green-900: #0f1012;
-  --green-800: #18191c;
+  --green-950: #08080d;
+  --green-900: #0d0d14;
+  --green-800: #161620;
 
   /* caliper red: every primary action */
   --brand: #e5262d;
@@ -68,30 +69,40 @@
   --green-500: var(--brand-hi);
 
   /* good news only */
-  --ok: #34c47a;
-  --ok-700: #55d892;
-  --ok-50: rgba(52, 196, 122, .12);
-  --ok-100: rgba(52, 196, 122, .3);
+  --ok: #3cc586;
+  --ok-700: #60d6a0;
+  --ok-50: rgba(60, 197, 134, .12);
+  --ok-100: rgba(60, 197, 134, .3);
   --green-700: var(--ok-700);
   --green-100: var(--ok-100);
   --green-50: var(--ok-50);
 
   /* alloy: the rim's metal, for prestige only (the leader, trophies, special plates, «صارت لك»).
-     Three colours and one metal: rubber black, chalk white, caliper red, alloy. No gold anywhere. */
-  --alloy-hi: #f6f7f9;
-  --alloy: #d5d8de;
-  --alloy-mid: #a9adb6;
-  --alloy-lo: #6f737c;
-  --alloy-deck: #3b3e45;
+     Three colours and one metal: rubber black, paper white, caliper red, alloy. No gold anywhere.
+     Small alloy things (a paddle, a key, a button) are bright steel with dark ink; the steel is a clear grey, never
+     near-white, so it is not a second white beside the paper. */
+  --alloy-hi: #f2f3f7;
+  --alloy: #d1d3db;
+  --alloy-mid: #a4a7b3;
+  --alloy-lo: #6a6d7a;
+  --alloy-deck: #191a21;
   --alloy-ink: #0c0d0f;
   /* the face: brushed metal. One tileable grain of fine horizontal strokes (public/brand/kit/alloy-brush.webp,
      drawn by scripts/brand/alloy/brush.py) over the metal's tone, which catches the light in a band near the top.
      The tile is as tall as it is wide, so a tall plate never shows the same scratches as a ladder down its face */
   --alloy-brush: url('/brand/kit/alloy-brush.webp') 0 0 / 256px 256px repeat;
-  --alloy-tone: linear-gradient(180deg, #e8ebef 0%, #fafbfc 18%, #dde0e5 42%, #b7bbc3 72%, #9195a0 100%);
+  --alloy-tone: linear-gradient(180deg, #c1c3cc 0%, #e4e6eb 16%, #b7bac4 44%, #989ca8 74%, #828693 100%);
   --alloy-face: var(--alloy-brush), var(--alloy-tone);
   /* a machined edge for a large alloy surface: a bright chamfer on top, a dark one under, and its shadow */
   --alloy-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(0, 0, 0, .38), inset 0 -3px 0 rgba(255, 255, 255, .12), 0 10px 24px -14px rgba(0, 0, 0, .9);
+  /* gunmetal: the same brushed metal, dark, for the big prestige plates (an award, the champion). A plate that size
+     in bright steel is a white slab on a night screen; in gunmetal the engraving is the light. A plate sets
+     --alloy-ink and --alloy-deck to the two inks below, so everything engraved on it follows. */
+  --gun-tone: linear-gradient(180deg, #343741 0%, #4a4e5a 14%, #343741 42%, #272931 74%, #1d1e25 100%);
+  --gun-face: var(--alloy-brush), var(--gun-tone);
+  --gun-ink: #f5f2ec;
+  --gun-deck: #c3c6d0;
+  --gun-edge: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .6), 0 10px 24px -14px rgba(0, 0, 0, .9);
   --alloy-50: rgba(214, 218, 226, .1);
   --alloy-100: rgba(214, 218, 226, .26);
   /* the old gold names hold the alloy, so every screen follows */
@@ -316,7 +327,7 @@ body {
   --face: var(--alloy-face);
   --deck: #3b3e45;
   --rim: rgba(255, 255, 255, .3);
-  color: #0c0d0f;
+  color: var(--alloy-ink);
   text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
 }
 
@@ -354,7 +365,7 @@ body {
 }
 
 .btn-dark {
-  --face: linear-gradient(180deg, #1d1e22, #0e0f11);
+  --face: linear-gradient(180deg, var(--rubber-3), var(--green-900));
   --deck: #000;
   color: #fff;
 }
@@ -403,7 +414,7 @@ body {
 /* round icon buttons in the bars: little rubber knobs */
 .iconbtn,
 .tb-btn {
-  background: linear-gradient(180deg, #2a2c32, #1c1d21);
+  background: linear-gradient(180deg, var(--rubber-4), var(--rubber-2));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 2px 0 #000, 0 4px 10px -4px rgba(0, 0, 0, .7);
   transition: transform .12s var(--spring), box-shadow .12s var(--spring);
 }
@@ -427,11 +438,11 @@ body {
 }
 
 .g-studio {
-  background: radial-gradient(90% 80% at 50% 30%, #2a2c31, #121315 75%);
+  background: radial-gradient(90% 80% at 50% 30%, var(--rubber-4), var(--rubber-1) 75%);
 }
 
 .g-slide {
-  background: linear-gradient(100deg, #1a1b1e 30%, #24262b 50%, #1a1b1e 70%);
+  background: linear-gradient(100deg, var(--rubber-2) 30%, var(--rubber-4) 50%, var(--rubber-2) 70%);
 }
 
 .records li.warn,
@@ -446,7 +457,7 @@ body {
 }
 
 .tv-studio {
-  background: radial-gradient(70% 70% at 50% 60%, #2a2c31 0%, #0e0f11 70%);
+  background: radial-gradient(70% 70% at 50% 60%, var(--rubber-4) 0%, var(--rubber-0) 70%);
 }
 
 /* ---------------------------------------------------------------- selected states: rubber and red */

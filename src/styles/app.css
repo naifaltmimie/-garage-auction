@@ -47,7 +47,7 @@
   font-family: var(--f-num);
   font-size: 17px;
   font-weight: 700;
-  color: #f2f2f4;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
 }
@@ -578,7 +578,7 @@
   padding: 9px 12px;
   border-radius: 12px;
   background: var(--amber-50);
-  border: 1px solid #34363d;
+  border: 1px solid var(--line-2);
   color: #6b4207;
   font-weight: 700;
   font-size: 14px;

@@ -16,19 +16,21 @@ const PAD = 72;
 const VOICE = "'Lalezar', 'Readex Pro Variable', sans-serif";
 const PRINT = "'Barlow Condensed', 'Readex Pro Variable', sans-serif";
 const TEXT = "'Readex Pro Variable', system-ui, sans-serif";
+// the poster is painted on a canvas, so it carries its own copy of theme.css's palette: change both together
 const C = {
-  bg0: '#0b0c0d',
-  bg1: '#17181b',
-  frame: '#1d1e22',
-  line: '#34363d',
-  hair: '#26282d',
-  ink: '#f2f2f4',
-  ink2: '#c6c8ce',
-  mute: '#8d9098',
+  bg0: '#09090f',
+  bg: '#0f0f17',
+  bg1: '#15151f',
+  frame: '#1c1c28',
+  line: '#333343',
+  hair: '#242431',
+  ink: '#f5f2ec',
+  ink2: '#c8c8d2',
+  mute: '#9090a0',
   red: '#ff4a4f',
-  gain: '#55d892',
-  alloy: '#d5d8de',
-  alloyHi: '#f6f7f9',
+  gain: '#60d6a0',
+  alloy: '#d1d3db',
+  alloyHi: '#f2f3f7',
   paper: '#fbfbf8',
   paperInk: '#111111',
 };
@@ -175,7 +177,7 @@ export async function drawPoster(d: PosterData, art = true): Promise<HTMLCanvasE
   // rubber, a touch lighter where the light falls on the top
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, C.bg1);
-  g.addColorStop(0.55, '#111214');
+  g.addColorStop(0.55, C.bg);
   g.addColorStop(1, C.bg0);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);

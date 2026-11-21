@@ -24,6 +24,9 @@ A full-page shot runs the ink audit at each screen height down the page.
                Every element's painted style (STYLE_PROPS: colours, opacity, font, line-height, box-shadow, transform,
                display, visibility; also its ::before and ::after) is compared the same way, and a change is reported.
                When FILE changes anything on the page, a second screenshot, NNN-name~without.png, shows it undone.
+  --variants=DIR  a look at the same night in other dress: after each normal shot, every DIR/*.css is added to the
+               page in turn and the state is shot again into OUT_ROOT/<folder>/variants/<css name>/NNN-name.png.
+               The checks run on the page as it ships; a variant is only looked at. Used to compare palettes.
 
 BASE_URL is the app with its broker, e.g. http://localhost:5226/?brokers=ws://localhost:8916&bridge=0
 PHOTOS_DIR holds ph_portrait.jpg and ph_land.jpg, served in place of the ad photos.
@@ -47,6 +50,13 @@ PHOTOS = ARGS[2] if len(ARGS) > 2 else ''
 MODE = ARGS[3] if len(ARGS) > 3 else 'main'
 SAVE_SHOTS = '--no-shots' not in FLAGS
 COMPARE_CSS = next((open(x.split('=', 1)[1], encoding='utf-8').read() for x in FLAGS if x.startswith('--compare-css=')), None)
+VARIANTS_DIR = next((x.split('=', 1)[1] for x in FLAGS if x.startswith('--variants=')), None)
+VARIANTS = (
+    {f[:-4]: open(os.path.join(VARIANTS_DIR, f), encoding='utf-8').read() for f in sorted(os.listdir(VARIANTS_DIR)) if f.endswith('.css')}
+    if VARIANTS_DIR
+    else {}
+)
+VARIANT_JS = """(css) => { let s = document.getElementById('qa-variant'); if (!s) { s = document.createElement('style'); s.id = 'qa-variant'; document.head.appendChild(s); } s.textContent = css; }"""
 INK_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ink_audit.js'), encoding='utf-8').read()
 HEIGHTS = {390: 844, 360: 740, 320: 640}
 
@@ -226,6 +236,13 @@ class Atlas:
                 await pg.evaluate(COMPARE_JS, COMPARE_CSS)
                 await pg.screenshot(path=path[:-4] + '~without.png', full_page=full)
                 await pg.evaluate("() => { const s = document.getElementById('qa-compare'); if (s) s.remove() }")
+            for vname, css in VARIANTS.items():
+                vdir = os.path.join(self.dir, 'variants', vname)
+                os.makedirs(vdir, exist_ok=True)
+                await pg.evaluate(VARIANT_JS, css)
+                await pg.screenshot(path=os.path.join(vdir, f'{self.n:03d}-{name}.png'), full_page=full)
+            if VARIANTS:
+                await pg.evaluate(VARIANT_JS, '')
         except Exception as ex:  # noqa: BLE001
             self.say('shot failed', name, ex)
 

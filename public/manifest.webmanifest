@@ -8,8 +8,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#111214",
-  "theme_color": "#111214",
+  "background_color": "#0f0f17",
+  "theme_color": "#0f0f17",
   "categories": [
     "games",
     "entertainment"
