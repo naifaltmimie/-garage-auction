@@ -1,0 +1,1 @@
+import{j as i}from"./sockets-Cd5geEA5.js";import{P as p}from"./Plate-DL7AwBoK.js";const j={ا:"A",ب:"B",ح:"J",د:"D",ر:"R",س:"S",ل:"L",م:"Z",ن:"N",هـ:"H",و:"U"},x=(a,o)=>({num:a,ar:(o!=null?o:[]).join(" "),en:(o!=null?o:[]).map(n=>{var m;return(m=j[n])!=null?m:""}).join(" ")}),T=({digits:a,letters:o,near:n})=>i.jsx(p,{plate:x(a,o),size:"lg",near:n});export{T};
