@@ -6,7 +6,8 @@
   "outputDirectory": "public",
   "functions": {
     "api/relay.ts": { "maxDuration": 300 },
-    "api/probe.ts": { "maxDuration": 60 }
+    "api/probe.ts": { "maxDuration": 60 },
+    "api/spot.py": { "maxDuration": 30, "includeFiles": "spot/**", "excludeFiles": "{public/**,node_modules/**,api/*.ts}" }
   },
   "regions": ["fra1"],
   "rewrites": [{ "source": "/tv", "destination": "/index.html" }],

@@ -1,1 +1,0 @@
-import{j as o}from"./main-Bmtp3s4F.js";import{B as r}from"./Box-DkGyRGpa.js";import"./index-BVXfRZD1.js";import"./dutch-DBOGhHWP.js";import"./bus-CdNpUfan.js";import"./market-BLdbTeBJ.js";import"./lotgen-9cIJqyPw.js";import"./when-5xkACCXl.js";import"./night_words-wzPMO9Lc.js";import"./markets-CS_c8sYB.js";function u(){return o.jsx(r,{spec:{skipTo:"film"}})}export{u as default};
