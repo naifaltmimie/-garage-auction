@@ -1,0 +1,1 @@
+import{a0 as a}from"./main-Cu8clKSR.js";import{A as f}from"./auction-DpcLHRep.js";function u({car:s,closed:o,line:t}){if(!s)return{far:""};const r=o?f.closed:t,n=a(s.km);return{stands:s.runs==="drive"?void 0:f.stands[s.runs],line:r,far:` ${r}`.includes(` ${n}`)?"":n}}export{u as s};

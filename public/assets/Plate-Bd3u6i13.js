@@ -1,0 +1,1 @@
+import{j as t}from"./main-Cu8clKSR.js";import{P as r,s as l}from"./Plate-BBTybs9f.js";const x=({plate:a,of:s,size:e="sm",near:m})=>t.jsx("div",{className:"plate",children:t.jsx(r,{of:s!=null?s:a,near:m,tag:!0,className:`splate ${l(s!=null?s:a)} ${e}`})});export{x as P};
