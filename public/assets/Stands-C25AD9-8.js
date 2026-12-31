@@ -1,0 +1,1 @@
+import{j as s,S as r}from"./main-CuxENE5b.js";const e=({core:a,v:t})=>s.jsxs("p",{className:"price gv-stands",children:[s.jsx("small",{children:a.phase==="dutch"?"السعر الحالي":a.bid?"أعلى مزايدة":"سعر الافتتاح"}),s.jsx(r,{v:t})]});export{e as S};
