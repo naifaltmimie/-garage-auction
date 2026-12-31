@@ -1,0 +1,1 @@
+import{r as n}from"./main-Bbt0ZI_R.js";import{p as e}from"./loader-PhEtk2XU.js";async function i(o,r){for(const t of o){if(r.aborted)return;await e([{u:t}],{first:1,signal:r})}}function f(o=[]){const r=o.join("|");n.useEffect(()=>{if(!r)return;const t=new AbortController;return i(r.split("|"),t.signal),()=>t.abort()},[r])}export{f as u};

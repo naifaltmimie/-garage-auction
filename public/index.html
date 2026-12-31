@@ -23,12 +23,12 @@
     <link rel="dns-prefetch" href="https://broker.emqx.io" />
     <link rel="dns-prefetch" href="https://broker.hivemq.com" />
     <link rel="preload" as="image" href="/assets/logo-light-CGPTtNRA.webp">
-    <link rel="modulepreload" crossorigin href="/assets/main-CIZFQ-B4.js">
-    <link rel="modulepreload" crossorigin href="/assets/index-cGg46y42.js">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ar-600-D5tQrKH8.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ar-700-Bhsk_haH.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ar-400-I9h7_kiV.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/la-700-CjueElu8.woff2">
+    <link rel="modulepreload" crossorigin href="/assets/main-Bbt0ZI_R.js">
+    <link rel="modulepreload" crossorigin href="/assets/index-usLQMPll.js">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ar-400-cut-g_m5mtOR.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ar-600-cut-BG_aBxn-.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ar-700-cut-hhHPdGnA.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/la-700-cut-BJomm_Me.woff2">
     <script>
     {
       const h = location.hash, tv = /^#\/tv/.test(h) || (!/\w/.test(h) && /\/tv\/?$/.test(location.pathname)), room = /^#\/?(r\/)?\w{6}$/.test(h);
@@ -40,12 +40,16 @@
         else l.crossOrigin = '';
         l.href = href;
         document.head.append(l);
+        return l;
       };
-      for (const f of tv ? ["assets/door-WfslRXN9.js","assets/tvlink-D1lYzIJD.js","assets/tvcode-B5kueEJG.js","assets/index-UDQVHO51.js","assets/index-BQHRKHBi.css","assets/index-0C6IOTN7.js","assets/index-eT-SP1Ch.js","assets/index-CWXWu53l.css","assets/shape-CVoCkD83.js","assets/useRoom-SV4IbfQi.js","assets/seat-DEoFRg5i.js","assets/plan-CGcv_F-G.js","assets/crypto-7OyrfPAO.js","assets/reader-DxQOnHvb.js","assets/bus-qs-phEGJ.js","assets/wire-BA0036aX.js","assets/facts-BoSeE5uq.js","assets/shell-C7jeEteG.js","assets/dates-DGxKiHSG.js","assets/settle-BGkObnu8.js","assets/fill-C35pg4HU.js","assets/CarPhoto-CMpta4l4.js","assets/CarPhoto-CZArp1BY.css","assets/dutch-D1ImsxvQ.js","assets/rules-C2U_06tA.js","assets/skin-Dg7yA0Js.js","assets/pad8-C5hrsVB3.js","assets/mixed-BW94G9z-.js","assets/when-CDVsX6pu.js","assets/One-a-Um_naC.js","assets/Plate-D7F9GKAG.js","assets/Plate-b1yzoojz.css","assets/works-Bqo-Al3W.js","assets/facts-D5HD9cbT.js","assets/photo-WLcM1VnQ.js","assets/address-BoWzZxql.js","assets/qrcode-QMPRWlhW.js","assets/tv-vLBbNOOV.js","assets/plate-DgONopNu.js","assets/Plate-CZ7ELW9R.js","assets/watch-CFRE-Q19.js"] : ["assets/door-BrYBkbQA.js","assets/door-D9vH9yb5.css","assets/index-eT-SP1Ch.js","assets/index-CWXWu53l.css","assets/entry-q3Mx2svS.js","assets/tvcode-B5kueEJG.js","assets/room-DEJ22XVo.js","assets/room-D-y5i96s.css","assets/career-CK2R0PIA.js","assets/late-BQJ4ghok.js","assets/skin-Dg7yA0Js.js","assets/pad8-C5hrsVB3.js"].concat(room ? ["assets/Room-DoHnqfEk.js","assets/useRoom-SV4IbfQi.js","assets/seat-DEoFRg5i.js","assets/plan-CGcv_F-G.js","assets/crypto-7OyrfPAO.js","assets/reader-DxQOnHvb.js","assets/bus-qs-phEGJ.js","assets/wire-BA0036aX.js","assets/viewer-DajnlExn.js"] : [])) add('/' + f, f.endsWith('.js') ? '' : 'style');
+      const files = (tv ? ["assets/door-BPmCO_3D.js","assets/tvlink-Df6-hAsJ.js","assets/tvcode-BmREN_Ha.js","assets/index-DEMZAwWM.js","assets/index-BSzuLvkS.css","assets/index-Ca_eh0LH.js","assets/index-BMaukThh.js","assets/index-UNROV2PN.css","assets/shape-CJQuoweX.js","assets/useRoom-CBcV8_Ib.js","assets/letters-Dm4d091e.js","assets/loader-PhEtk2XU.js","assets/plan-CGcv_F-G.js","assets/crypto-Djr8hqsr.js","assets/reader-DL4sq-YG.js","assets/bus-Cudaz1Oq.js","assets/wire-BJfbq9WS.js","assets/facts-BoSeE5uq.js","assets/shell-C7jeEteG.js","assets/dates-DGxKiHSG.js","assets/settle-BGkObnu8.js","assets/fill-Cx7E-vZc.js","assets/CarPhoto-Blex8ls1.js","assets/CarPhoto-CZArp1BY.css","assets/dutch-D1ImsxvQ.js","assets/rules-C2U_06tA.js","assets/mixed-BBfn7gj8.js","assets/when-KPwrCBJl.js","assets/One-CAZnpn2N.js","assets/ahead-BhXh-Rhr.js","assets/Plate-B3B6ws6U.js","assets/Plate-b1yzoojz.css","assets/works-vmkYzjYv.js","assets/facts-D5HD9cbT.js","assets/photo-CXHSk4U6.js","assets/address-BoWzZxql.js","assets/qrcode-QMPRWlhW.js","assets/tv-vLBbNOOV.js","assets/plate-Dnd0IgVC.js","assets/Plate-CilN3VUR.js","assets/watch-BNfYya4N.js"] : ["assets/door-BhVSP6mC.js","assets/door-D9vH9yb5.css","assets/index-BMaukThh.js","assets/index-UNROV2PN.css","assets/entry-q3Mx2svS.js","assets/tvcode-BmREN_Ha.js","assets/room-B05hibyI.js","assets/room-D-y5i96s.css","assets/letters-Dm4d091e.js","assets/career-CK2R0PIA.js","assets/late-CQJ1Lp0-.js"].concat(room ? ["assets/Room-D9DtoWlW.js","assets/useRoom-CBcV8_Ib.js","assets/loader-PhEtk2XU.js","assets/plan-CGcv_F-G.js","assets/crypto-Djr8hqsr.js","assets/reader-DL4sq-YG.js","assets/bus-Cudaz1Oq.js","assets/wire-BJfbq9WS.js","assets/viewer-BG5LNTQ0.js"] : [])).map((f) => add('/' + f, f.endsWith('.js') ? '' : 'style'));
       if (!tv && !/\w/.test(h)) {
         let photo;
         try { photo = JSON.parse(localStorage.getItem('mzk:front-next')); } catch { /* a phone that keeps nothing */ }
-        add(photo || 'https://postcdn.haraj.com.sa/userfiles30/2026-10-08/1351x1800_8109F975-27FC-4B60-9097-80E9E51D6196.jpg-900.webp', 'image');
+        const ask = () => add(photo || 'https://postcdn.haraj.com.sa/userfiles30/2026-10-08/1351x1800_8109F975-27FC-4B60-9097-80E9E51D6196.jpg-900.webp', 'image'), here = (l) => new Promise((ok) => { l.onload = l.onerror = ok; });
+        // where the page itself was here at once the line carries both. An iPhone before iOS 17 does not know modulepreload and never says that such a file is here
+        if (performance.now() < 400 || !files[0].relList.supports('modulepreload')) ask();
+        else Promise.all(files.map(here)).then(ask);
       }
     }
     </script>
@@ -74,7 +78,7 @@
       @keyframes boot { to { transform: translateX(-194%); } }
       @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; } }
     </style>
-    <script type="module" crossorigin src="/assets/index-cGg46y42.js"></script>
+    <script type="module" crossorigin src="/assets/index-usLQMPll.js"></script>
   </head>
   <body>
     <div id="root">

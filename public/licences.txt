@@ -7,7 +7,7 @@ TYPEFACES, under the SIL Open Font License 1.1 (text below)
   Alyamama. Copyright 2025 The Alyamama Project Authors (https://github.com/Mestaratype/AlYamama).
     Changed: cut down to the characters used here. Called "Alyamama MZ" here.
   IBM Plex Sans Arabic. Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex" (https://github.com/IBM/plex).
-    Changed: cut down to the characters used here, its second set of digits switched off. Called "MZ Sans" here.
+    Changed: cut down to the characters used here, its second set of digits switched off, and once more to those an ordinary page is written with. Called "MZ Sans" here.
   Outlines of single letters and digits, drawn or cast into pictures:
     Arimo Bold. Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo).
     Noto Naskh Arabic Bold. Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic).

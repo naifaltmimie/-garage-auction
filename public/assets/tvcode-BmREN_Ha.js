@@ -1,0 +1,1 @@
+import{aw as i}from"./main-Bbt0ZI_R.js";function n(t){const a=i(t.replace(/[۰-۹]/g,e=>String(e.charCodeAt(0)-1776))).replace(/[\s\-–]/g,"");return/^\d{4}$/.test(a)?a:null}const c=t=>`/l/${s}${t}`,s="digits-",o=t=>t.startsWith(s)?{digits:t.slice(s.length)}:{key:t};export{c as a,o as b,n as t};
