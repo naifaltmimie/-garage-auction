@@ -1,0 +1,1 @@
+function o(e,t){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return t(),()=>{};e.contains(document.activeElement)&&document.activeElement.blur(),e.dataset.goes="";const a=setTimeout(()=>{delete e.dataset.goes,t()},200);return()=>{clearTimeout(a),delete e.dataset.goes}}export{o as l};
